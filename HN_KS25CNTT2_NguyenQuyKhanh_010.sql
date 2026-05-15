@@ -161,7 +161,7 @@ BEFORE UPDATE
 ON Claims
 FOR EACH ROW
 BEGIN
-	IF status = 'Approved'
+	IF NEW.status = 'Approved'
     THEN
 		INSERT INTO Claim_Processing_Log (Action_Detail)
         VALUES ('Payment processed to customer');
